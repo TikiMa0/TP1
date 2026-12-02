@@ -8,7 +8,7 @@ LDFLAGS    =
 
 BUILDIR    = build
 OBJ_FILES  = $(patsubst src/%.cpp, $(BUILDIR)/%.o, $(SRC_FILES))
-BINDIR	   = ./
+BINDIR	   = bin
 TARGET     = $(BINDIR)/$(APP)
 DEPS	   = $(OBJ_FILES:.o=.d)
 

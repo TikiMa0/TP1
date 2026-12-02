@@ -6,3 +6,8 @@ id_(id), lastname_(lastname), firstname_(firstname), birthdate_(birthdate)
 {
 
 }
+
+int Author::getId()
+{
+    return this->id_;
+}

@@ -1,10 +1,10 @@
 build/
+bin/
 
 *.o
 *.d
 *.out
 *.exe
-./app
 
 .DS_Store
 .vscode/
