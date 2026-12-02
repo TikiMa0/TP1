@@ -1,4 +1,6 @@
 #include "date.h"
+#include <sstream>
+#include <string>
 
 Date::Date(int day, int month, int year):day_(day), month_(month), year_(year) {}
 
@@ -11,9 +13,10 @@ bool Date::isDate(int month, int day, int year) {
     return true;
 }
 
-
-
-
-
-
-#endif
+Date::Date(int month, int day) : month_(month), day_(day) {
+    if (!isDate(month, day)) {
+    throw std::invalid_argument("Invalid date: "
+    std::to_string(month) + "/"
+    std::to_string(day));
+    }
+}
