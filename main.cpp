@@ -1,13 +1,9 @@
 #include <iostream>
-#include "include/date.h"
+#include "include\date.h"
 
 int main() {
-    std::cout << "Hellow world" << std::endl;
-    try {
-        Date date1(29, 2, 2020);
-        Date date2(31, 4, 2021);
-    } catch (const std::invalid_argument& e) {
-        std::cerr << "Error: " << e.what() << std::endl;
-    }
+    Date date1(29, 2, 2020);
+    std::cout << "Date creee" << std::endl;
+    std::cout << "la date cree est: " << date1.getDay() << "/" << date1.getMonth() << "/" << date1.getYear() << std::endl;
     return 0;
 }

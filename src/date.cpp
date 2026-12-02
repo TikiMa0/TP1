@@ -16,5 +16,14 @@ bool Date::isDate(int day, int month, int year) {
     if ((month == 2) && (day > 28)) return false;
     if (((month == 4) || (month == 6) || (month == 9) ||(month == 11)) && (day > 30)) return false;
     return true;
-    
+}
+
+int Date::getDay() const {
+    return day_;
+}
+int Date::getMonth() const {
+    return month_;
+}
+int Date::getYear() const {
+    return year_;
 }
