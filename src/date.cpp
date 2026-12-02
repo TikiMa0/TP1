@@ -21,9 +21,11 @@ bool Date::isDate(int day, int month, int year) {
 int Date::getDay() const {
     return day_;
 }
+
 int Date::getMonth() const {
     return month_;
 }
+
 int Date::getYear() const {
     return year_;
 }

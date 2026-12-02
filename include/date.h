@@ -8,6 +8,9 @@ public:
     int getDay() const;
     int getMonth() const;
     int getYear() const;
+    void updateDay(int day);
+    void updateMonth(int month);
+    void updateYear(int year);
 
 private:
     int day_;
