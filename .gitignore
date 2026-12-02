@@ -1,1 +1,10 @@
-./app
+build/
+
+*.o
+*.d
+*.out
+*.exe
+
+.DS_Store
+.vscode/
+.idea/
