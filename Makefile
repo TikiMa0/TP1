@@ -1,11 +1,14 @@
 # Cible
-app: main.o
-	clang++ main.o -o app
+app: main.o src\date.o
+	clang++ main.o src\date.o -o app
 
 # Regles
-main.o: main.cpp
-	clang++ -c main.cpp
+main.o: main.cpp include\date.h
+	clang++ -Iinclude -c main.cpp -o main.o
+
+src\date.o: src\date.cpp include\date.h
+	clang++ -Iinclude -c src\date.cpp -o src\date.o
 
 # Nettoyage
 clean:
-	rm -f *.o app
+	-del /Q *.o src\*.o app.exe app 2>NUL
