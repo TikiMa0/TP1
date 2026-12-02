@@ -1,6 +1,7 @@
 #ifndef BOOK_HPP
 #define BOOK_HPP
 #include <string>
+#include "date.h"
 
 class Book
 {
@@ -12,7 +13,7 @@ private:
     std::string _autor;
     std::string _language;
     std::string _gender;
-    // date class still developping
+    Date _date;
     long int _isbn;
 };
 
