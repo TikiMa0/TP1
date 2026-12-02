@@ -1,10 +1,15 @@
-class date{
-    private:
-        int day_;
-        int month_;
-        int year_;
-    public:
-        date(int day=1, int month=1, int year=1970);
-        bool isDate(int day, int month, int year);
+#ifndef DATE_H
+#define DATE_H
 
+class Date{
+public:
+    date(int day=1, int month=1, int year=1970);
+    bool isDate(int day, int month, int year);
+private:
+    int day_;
+    int month_;
+    int year_;
 };
+
+#endif
+
