@@ -29,3 +29,12 @@ int Date::getMonth() const {
 int Date::getYear() const {
     return year_;
 }
+
+void Date::updateDate(int new_day, int new_month, int new_year) {
+    if (!isDate(new_day, new_month, new_year)) {
+        throw std::invalid_argument("Invalid date:" + std::to_string(new_month) + "/" + std::to_string(new_day) + "/" + std::to_string(new_year));
+    }
+    day_ = new_day;
+    month_= new_month;
+    year_ = new_year;
+}
