@@ -8,7 +8,7 @@ public:
     int getDay() const;
     int getMonth() const;
     int getYear() const;
-    void updateDate(int day, int month, int year);
+    int updateDate(int new_day, int new_month, int new_year);
 
 private:
     int day_;

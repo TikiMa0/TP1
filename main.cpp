@@ -2,8 +2,8 @@
 #include "include\date.h"
 
 int main() {
-    Date date1(29, 2, 2020);
-    std::cout << "Date creee" << std::endl;
-    std::cout << "la date cree est: " << date1.getDay() << "/" << date1.getMonth() << "/" << date1.getYear() << std::endl;
-    return 0;
+    Date a_day(21,6,2026);
+    std::cout << "Summer: " << a_day.getDay() << "/" << a_day.getMonth() << "/" << a_day.getYear() << std::endl;
+    a_day.updateDate(21,9,2026);
+    std::cout << "Fall: " << a_day.getDay() << "/" << a_day.getMonth() << "/" << a_day.getYear() << std::endl;
 }
