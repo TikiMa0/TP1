@@ -1,6 +1,6 @@
 # Cible
 app: main.o
-	clang++ main.o app
+	clang++ main.o -o app
 
 # Regles
 main.o: main.cpp
