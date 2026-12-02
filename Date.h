@@ -1,0 +1,10 @@
+class Date{
+    private:
+        int day_;
+        int month_;
+        int year_;
+    public:
+        Date(int day=1, int month=1, int year=1970);
+        bool isDate(int day, int month, int year);
+
+};
