@@ -1,22 +1,33 @@
 #ifndef DATE_H
 #define DATE_H
 
-class Date{
+#include <string>
+
+class Date {
 public:
-    Date(int day=1, int month=1, int year=1970);
-    bool isDate(int day, int month, int year);
-    int getDay() const;
-    int getMonth() const;
-    int getYear() const;
-    void updateDay(int day);
-    void updateMonth(int month);
-    void updateYear(int year);
-    int updateDate(int new_day, int new_month, int new_year);
+    Date(int year=1970, int month=1, int day=1);
+    int year() const;
+    int month() const;
+    int day() const;
+    void updateMonth(int new_month);
+    void updateDay(int new_day);
+    void upadateYear(int new_year);
+    int dayOfYear() const;
+    Date nextDay() const;
+    Date nextDayByRef() const;
 
 private:
-    int day_;
-    int month_;
     int year_;
+    int month_;
+    int day_;
 };
 
-#endif
+// Free functions
+bool is_date(int month, int day);
+int get_days_in_month(int month);
+std::string to_string(Date d) ;
+void swap(Date& d1, Date& d2);
+bool is_before(const Date& d1, const Date& d2);
+bool is_after(const Date& d1, const Date& d2);
+
+#endif // DATE_H
