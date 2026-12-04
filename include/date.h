@@ -11,6 +11,7 @@ public:
     void updateDay(int day);
     void updateMonth(int month);
     void updateYear(int year);
+    int updateDate(int new_day, int new_month, int new_year);
 
 private:
     int day_;
