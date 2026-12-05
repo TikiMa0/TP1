@@ -8,8 +8,8 @@
 class Author
 {
 public:
-    Author(int id, std::string lastname, std::string firstname, Date birthdate);
-    int getId();
+    Author(int id=0, std::string lastname="Angelo", std::string firstname="Oliveira", Date birthdate=Date());
+    std::string to_string() const;
 
 private:
     int id_;
