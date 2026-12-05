@@ -1,4 +1,4 @@
-SRC_FILES  = src/main.cpp src/date.cpp src/author.cpp src/book.cpp src/enums.cpp
+SRC_FILES  = src/main.cpp src/date.cpp src/author.cpp src/book.cpp src/enums.cpp src/reader.cpp
 
 CXX        = g++
 CXXFLAGS   = -Wall -std=c++17 -Iinclude
