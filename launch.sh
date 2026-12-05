@@ -1,1 +1,1 @@
-make && ./bin/./app
+clear && make clean && make && ./bin/./app
