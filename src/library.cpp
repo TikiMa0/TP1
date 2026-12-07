@@ -1,10 +1,17 @@
 #include "library.h"
+#include "../include/library.h"
+
 #include <ostream>
 #include "reader.h"
 
 Library::Library(std::vector<Reader> readers, std::vector<Book> books, std::vector<Borrow> borrows)
     :readers_(readers), books_(books), borrows_(borrows)
 {
+}
+
+void Library::addReader(const Reader& reader)
+{
+    this->readers_.push_back(reader);
 }
 
 std::vector<Reader> Library::getReaders()

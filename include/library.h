@@ -25,6 +25,7 @@ class Library
 {
 public:
     Library(std::vector<Reader> readers=default_readers, std::vector<Book> books=default_books, std::vector<Borrow> borrows=default_borrows);
+    void addReader(const Reader& reader);
 
     std::vector<Reader> getReaders();
     std::vector<Book> getBooks();
