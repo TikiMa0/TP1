@@ -9,8 +9,16 @@
 class Book
 {
 public:
-    Book(std::string title="The Warriors", Author author=Author(), std::string language="English", BookType book_type=BookType::BIOGRAPHY, Date publication_date=Date(), int isbn=0);
+    Book(std::string title="The Warriors", Author author=Author(), std::string language="English", BookType book_type=BookType::BIOGRAPHY, Date publication_date=Date(), int isbn=0, bool is_borrowed=false);
     std::string to_string() const;
+
+    // getters
+    int getISBN() const;
+    bool isBorrowed() const;
+    std::string canBorrow() const;
+
+    // setters
+    void borrowMe();
 
 private:
     std::string title_;
@@ -19,6 +27,8 @@ private:
     BookType book_type_;
     Date publication_date_;
     int isbn_;
+
+    bool is_borrowed_; // keep the state of the book, borowwed or not
 };
 
 // free functions
