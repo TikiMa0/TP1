@@ -38,8 +38,13 @@ std::string Book::canBorrow() const
 }
 
 
-// setters
+// functional methods
 void Book::borrowMe()
 {
     this->is_borrowed_ = true;
+}
+
+void Book::returnMe()
+{
+    this->is_borrowed_ = false;
 }

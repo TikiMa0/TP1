@@ -17,8 +17,9 @@ public:
     bool isBorrowed() const;
     std::string canBorrow() const;
 
-    // setters
+    // functional methods
     void borrowMe();
+    void returnMe();
 
 private:
     std::string title_;
