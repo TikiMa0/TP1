@@ -1,8 +1,8 @@
-#include "../include/library.h"
 #include <ostream>
-#include <iostream>
+#include <stdexcept>
 #include "../include/reader.h"
 #include "../include/borrow.h"
+#include "../include/library.h"
 
 Library::Library(std::vector<Reader> readers, std::vector<Book> books, std::vector<Borrow> borrows)
     :readers_(readers), books_(books), borrows_(borrows)
@@ -24,7 +24,7 @@ void Library::addBook(const Book& book)
     this->books_.push_back(book);
 }
 
-bool Library::borrowBook(const int& isbn, const std::string& reader_id)
+void Library::borrowBook(const int& isbn, const std::string& reader_id)
 {
     // fetch the book to borrow
     Book* book_to_borrow = this->bookExist(isbn);
@@ -32,11 +32,21 @@ bool Library::borrowBook(const int& isbn, const std::string& reader_id)
     // check if the book and the reader exist or not ?
     if (book_to_borrow != nullptr && this->readerExist(reader_id))
     {
-        book_to_borrow->borrowMe();
-        borrows_.push_back(Borrow(Date(actual_year(), actual_month(), actual_day()), isbn, reader_id));
-        return true;
+        if (book_to_borrow->isBorrowed())
+        {
+            throw std::invalid_argument("CANNOT BORROW A BOOK THAT'S NOT YET BACK");
+        }
+        else
+        {
+            book_to_borrow->borrowMe();
+            borrows_.push_back(Borrow(Date(actual_year(), actual_month(), actual_day()), isbn, reader_id));
+        }
     }
-    return false;
+}
+
+void Library::returnBook(Book* book)
+{
+    book->returnMe();
 }
 
 Book* Library::bookExist(const int& isbn)

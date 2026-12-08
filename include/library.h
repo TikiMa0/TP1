@@ -23,9 +23,10 @@ public:
     void addBook(const Book& book);
 
     // functionnal methods
-    bool borrowBook(const int& isbn, const std::string& reader_id);
+    void borrowBook(const int& isbn, const std::string& reader_id);
     Book* bookExist(const int& isbn);
     bool readerExist(const std::string& reader_id);
+    void returnBook(Book* book);
 
     // getters
     std::vector<Reader> getReaders();
