@@ -1,8 +1,8 @@
-#include "library.h"
 #include "../include/library.h"
-
 #include <ostream>
-#include "reader.h"
+#include <iostream>
+#include "../include/reader.h"
+#include "../include/borrow.h"
 
 Library::Library(std::vector<Reader> readers, std::vector<Book> books, std::vector<Borrow> borrows)
     :readers_(readers), books_(books), borrows_(borrows)
@@ -12,6 +12,55 @@ Library::Library(std::vector<Reader> readers, std::vector<Book> books, std::vect
 void Library::addReader(const Reader& reader)
 {
     this->readers_.push_back(reader);
+}
+
+void Library::addAuthor(const Author& author)
+{
+    this->authors_.push_back(author);
+}
+
+void Library::addBook(const Book& book)
+{
+    this->books_.push_back(book);
+}
+
+bool Library::borrowBook(const int& isbn, const std::string& reader_id)
+{
+    // fetch the book to borrow
+    Book* book_to_borrow = this->bookExist(isbn);
+
+    // check if the book and the reader exist or not ?
+    if (book_to_borrow != nullptr && this->readerExist(reader_id))
+    {
+        book_to_borrow->borrowMe();
+        borrows_.push_back(Borrow(Date(actual_year(), actual_month(), actual_day()), isbn, reader_id));
+        return true;
+    }
+    return false;
+}
+
+Book* Library::bookExist(const int& isbn)
+{
+    for (Book& book : books_)
+    {
+        if (book.getISBN() == isbn)
+        {
+            return &book;
+        }
+    }
+    return nullptr;
+}
+
+bool Library::readerExist(const std::string& reader_id)
+{
+    for (auto reader : readers_)
+    {
+        if (reader.getID() == reader_id)
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 std::vector<Reader> Library::getReaders()
@@ -29,18 +78,99 @@ std::vector<Borrow> Library::getBorrows()
     return this->borrows_;
 }
 
+std::vector<Author> Library::getAuthors()
+{
+    return this->authors_;
+}
+
+
+
+
+
+
+
+
 // additional functions
 std::string displayReaders(Library& library)
 {
     std::ostringstream oss;
     std::vector<Reader> readers = library.getReaders();
-    oss << "HERE IS THE LIST OF READERS : \n";
-    for (auto reader : readers)
+    if (readers.size() == 0)
     {
-        oss << reader.to_string();
-        oss << "\n";
-        oss << "\n";
+        oss << "THE IS NO READER IN OUR LIBRARY \n";
+    }
+    else
+    {
+        oss << "HERE IS THE LIST OF READERS : \n";
+        for (auto reader : readers)
+        {
+            oss << reader.to_string();
+            oss << "\n";
+            oss << "\n";
+        }
     }
     return oss.str();
 }
 
+std::string displayBooks(Library& library)
+{
+    std::ostringstream oss;
+    std::vector<Book> books = library.getBooks();
+    if (books.size() == 0)
+    {
+        oss << "THE IS NO BOOKS IN OUR LIBRARY \n";
+    }
+    else
+    {
+        oss << "HERE IS THE LIST OF BOOKS : \n";
+        for (auto book : books)
+        {
+            oss << book.to_string();
+            oss << "\n";
+            oss << "\n";
+        }
+    }
+    return oss.str();
+}
+
+std::string displayAuthors(Library& library)
+{
+    std::ostringstream oss;
+    std::vector<Author> authors = library.getAuthors();
+    if (authors.size() == 0)
+    {
+        oss << "THE IS NO AUTHOR IN OUR LIBRARY \n";
+    }
+    else
+    {
+        oss << "HERE IS THE LIST OF AUTHORS : \n";
+        for (auto author : authors)
+        {
+            oss << author.to_string();
+            oss << "\n";
+            oss << "\n";
+        }
+    }
+    return oss.str();
+}
+
+std::string displayBorrows(Library& library)
+{
+    std::ostringstream oss;
+    std::vector<Borrow> borrows = library.getBorrows();
+    if (borrows.size() == 0)
+    {
+        oss << "THE IS NO BORROW IN OUR LIBRARY \n";
+    }
+    else
+    {
+        oss << "HERE IS THE LIST OF BORROWS : \n";
+        for (auto borrow : borrows)
+        {
+            oss << borrow.to_string();
+            oss << "\n";
+            oss << "\n";
+        }
+    }
+    return oss.str();
+}
