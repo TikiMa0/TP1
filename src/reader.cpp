@@ -16,3 +16,8 @@ std::string Reader::to_string() const
     << "- READER FIRSTNAME : " << firstname_;
     return oss.str();
 }
+
+std::string Reader::getID() const
+{
+    return this->id_;
+}

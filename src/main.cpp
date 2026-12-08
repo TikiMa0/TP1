@@ -1,17 +1,28 @@
 #include <iostream>
-#include "book.h"
-#include "borrow.h"
-#include "date.h"
-#include "library.h"
-#include "reader.h"
+#include "../include/book.h"
+#include "../include/borrow.h"
+#include "../include/date.h"
+#include "../include/library.h"
+#include "../include/reader.h"
 
 int main() {
+    // initializing the library
     Library library = Library();
-    std::cout << displayReaders(library);
 
-    Reader reader = Reader("DR0987", "Default", "Reader");
-    library.addReader(reader);
-    std::cout << "THE READER LIST AFTER ADDING A NEW READER" << std::endl;
-    std::cout << displayReaders(library);
+
+    // adding some entities to the app
+    library.addAuthor(Author());
+    library.addBook(Book());
+    library.addReader(Reader());
+
+    // display
+    //std::cout << displayAuthors(library) << std::endl;
+    //std::cout << displayBooks(library) << std::endl;
+    //std::cout << displayReaders(library) << std::endl;
+    //std::cout << displayBorrows(library) << std::endl;
+
+    library.borrowBook(0, "doncam43");
+    std::cout << displayBorrows(library);
+
     return 0;
 }
