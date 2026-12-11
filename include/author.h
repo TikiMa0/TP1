@@ -9,7 +9,12 @@ class Author
 {
 public:
     Author(int id=0, std::string lastname="Angelo", std::string firstname="Oliveira", Date birthdate=Date());
-    std::string to_string() const;
+
+    // getters
+    int getId() const;
+
+    // friends methods
+    friend std::ostream& operator<<(std::ostream& os, const Author& author);
 
 private:
     int id_;
