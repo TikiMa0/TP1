@@ -5,6 +5,7 @@
 #include "book.h"
 #include "borrow.h"
 #include "reader.h"
+#include "author.h"
 
 // creating a default readers list
 inline std::vector<Reader> default_readers = {};
@@ -25,6 +26,7 @@ public:
     // functionnal methods
     void borrowBook(const int& isbn, const std::string& reader_id);
     Book* bookExist(const int& isbn);
+    Author* getAuthorById(const int& id);
     bool readerExist(const std::string& reader_id);
     void returnBook(Book* book);
 

@@ -94,6 +94,18 @@ std::vector<Author> Library::getAuthors()
 }
 
 
+Author* Library::getAuthorById(const int& id)
+{
+    for (Author& author : authors_)
+    {
+        if (author.getId() == id)
+        {
+            return &author;
+        }
+    }
+    return nullptr;
+}
+
 
 
 
@@ -114,7 +126,7 @@ std::string displayReaders(Library& library)
         oss << "HERE IS THE LIST OF READERS : \n";
         for (auto reader : readers)
         {
-            oss << reader.to_string();
+            oss << reader;
             oss << "\n";
             oss << "\n";
         }
@@ -135,7 +147,7 @@ std::string displayBooks(Library& library)
         oss << "HERE IS THE LIST OF BOOKS : \n";
         for (auto book : books)
         {
-            oss << book.to_string();
+            oss << book;
             oss << "\n";
             oss << "\n";
         }
@@ -156,7 +168,7 @@ std::string displayAuthors(Library& library)
         oss << "HERE IS THE LIST OF AUTHORS : \n";
         for (auto author : authors)
         {
-            oss << author.to_string();
+            oss << author ;
             oss << "\n";
             oss << "\n";
         }
