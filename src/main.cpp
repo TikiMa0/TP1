@@ -1,10 +1,8 @@
 #include <iostream>
+#include <stdexcept>
 #include "../include/book.h"
-#include "../include/borrow.h"
 #include "../include/date.h"
 #include "../include/library.h"
-#include "../include/reader.h"
-#include <stdexcept>
 
 int main() {
     // initializing the library
@@ -41,7 +39,8 @@ int main() {
     std::cout << "Book Borrowed" << std::endl;
 
     // std::cout << displayAuthors(library) << std::endl;
-    std::cout << displayBooks(library) << std::endl;
+    // std::cout << displayBooks(library) << std::endl;
+    std::cout << displayBookWithAuthor(library, 0) << std::endl;
 
     return 0;
 }

@@ -196,3 +196,14 @@ std::string displayBorrows(Library& library)
     }
     return oss.str();
 }
+
+
+
+
+//
+std::  displayBookWithAuthor(Library& library, int isbn)
+{
+
+    Book* book = library.bookExist(isbn);
+
+}

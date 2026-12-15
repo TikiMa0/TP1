@@ -48,5 +48,6 @@ std::string displayReaders(Library& library);
 std::string displayBooks(Library& library);
 std::string displayBorrows(Library& library);
 std::string displayAuthors(Library& library);
+std::string displayBookWithAuthor(Library& library, int isbn);
 
 #endif

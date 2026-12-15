@@ -6,6 +6,8 @@
 #include "date.h"
 #include "enums.h"
 
+class Library;
+
 class Book
 {
 public:
@@ -21,6 +23,7 @@ public:
     void returnMe();
 
     friend std::ostream& operator<<(std::ostream &os, Book& book);
+    friend std::string displayBookWithAuthor(Library& library, int isbn);
 
 private:
     std::string title_;

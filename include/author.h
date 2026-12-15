@@ -5,6 +5,8 @@
 #include <sstream>
 #include "date.h"
 
+class Library;
+
 class Author
 {
 public:
@@ -15,6 +17,7 @@ public:
 
     // friends methods
     friend std::ostream& operator<<(std::ostream& os, const Author& author);
+    friend std::string displayBookWithAuthor(Library& library, int isbn);
 
 private:
     int id_;
