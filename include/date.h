@@ -30,4 +30,8 @@ void swap(Date& d1, Date& d2);
 bool is_before(const Date& d1, const Date& d2);
 bool is_after(const Date& d1, const Date& d2);
 
+int actual_year();
+int actual_month();
+int actual_day();
+
 #endif // DATE_H

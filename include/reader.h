@@ -6,7 +6,10 @@ class Reader
 {
 public:
     Reader(std::string id="doncam43", std::string lastname="Don Camaro", std::string firstname="Angel");
-    std::string to_string() const;
+    friend std::ostream& operator<<(std::ostream &os, Reader& reader);
+
+    // getters
+    std::string getID() const;
 
 private:
     std::string id_;

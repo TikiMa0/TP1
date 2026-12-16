@@ -5,11 +5,19 @@
 #include <sstream>
 #include "date.h"
 
+class Library;
+
 class Author
 {
 public:
     Author(int id=0, std::string lastname="Angelo", std::string firstname="Oliveira", Date birthdate=Date());
-    std::string to_string() const;
+
+    // getters
+    int getId() const;
+
+    // friends methods
+    friend std::ostream& operator<<(std::ostream& os, const Author& author);
+    friend std::string displayBookWithAuthor(Library& library, int isbn);
 
 private:
     int id_;

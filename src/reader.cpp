@@ -1,4 +1,4 @@
-#include "reader.h"
+#include "../include/reader.h"
 
 #include <sstream>
 #include <string>
@@ -8,11 +8,15 @@ id_(id), lastname_(lastname), firstname_(firstname){
 
 }
 
-std::string Reader::to_string() const
+std::ostream& operator<<(std::ostream &os, Reader& reader)
 {
-    std::ostringstream oss;
-    oss << "- ID : " << id_ << "\n"
-    << "- READER LASTNAME : " << lastname_ << "\n"
-    << "- READER FIRSTNAME : " << firstname_;
-    return oss.str();
+    os << "- ID : " << reader.id_ << "\n"
+    << "- FIRSTNAME : " << reader.id_ << "\n"
+    << "- LASTNAME : " << reader.lastname_<< "\n";
+    return os;
+}
+
+std::string Reader::getID() const
+{
+    return this->id_;
 }

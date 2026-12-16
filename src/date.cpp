@@ -105,3 +105,91 @@ bool is_before(const Date& d1, const Date& d2) {
 bool is_after(const Date& d1, const Date& d2) {
     return is_before(d2, d1);
 }
+
+
+int actual_year()
+{
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    time_t tt = std::chrono::system_clock::to_time_t(now);
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    tm local_tm = *localtime(&tt);
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+    return local_tm.tm_year + 1900;
+}
+
+int actual_month()
+{
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    time_t tt = std::chrono::system_clock::to_time_t(now);
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    tm local_tm = *localtime(&tt);
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+    return local_tm.tm_mon + 1;
+}
+
+int actual_day()
+{
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    time_t tt = std::chrono::system_clock::to_time_t(now);
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+
+    tm local_tm = *localtime(&tt);
+
+
+    // Source - https://stackoverflow.com/a/15958113
+    // Posted by Howard Hinnant, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-08, License - CC BY-SA 4.0
+    return local_tm.tm_mday;
+}

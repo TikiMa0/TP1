@@ -1,6 +1,4 @@
-#include "borrow.h"
 #include "../include/borrow.h"
-
 #include <ostream>
 #include <sstream>
 
@@ -18,4 +16,10 @@ std::string Borrow::to_string() const
     << "- BORROW BOOK ISBN : " << book_isbn_<< "\n"
     << "- READER ID : " << reader_id;
     return oss.str();
+}
+
+// getters
+int Borrow::getBookISBN() const
+{
+    return this->book_isbn_;
 }
