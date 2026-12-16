@@ -17,3 +17,9 @@ std::string Borrow::to_string() const
     << "- READER ID : " << reader_id;
     return oss.str();
 }
+
+// getters
+int Borrow::getBookISBN() const
+{
+    return this->book_isbn_;
+}

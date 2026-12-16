@@ -1,4 +1,5 @@
 #include <ostream>
+#include <iostream>
 #include <stdexcept>
 #include "../include/reader.h"
 #include "../include/borrow.h"
@@ -24,7 +25,7 @@ void Library::addBook(const Book& book)
     this->books_.push_back(book);
 }
 
-void Library::borrowBook(const int& isbn, const std::string& reader_id)
+void Library::  borrowBook(const int& isbn, const std::string& reader_id)
 {
     // fetch the book to borrow
     Book* book_to_borrow = this->bookExist(isbn);
@@ -225,5 +226,30 @@ std::string displayBookWithAuthor(Library& library, int isbn)
 
 std::string displayAuthorBooks(Library& library, int author_id)
 {
+    std::ostringstream oss;
+    for (auto book : library.getBooks())
+    {
+        if (book.getAuthorId() == author_id)
+        {
+            oss << book << "\n";
+        }
+    }
+    return oss.str();
+}
 
+std::string displayBorrowedBooks(Library& library)
+{
+    std::ostringstream oss;
+    for (auto borrow : library.getBorrows())
+    {
+        for (auto book : library.getBooks())
+        {
+            if (book.getISBN() == borrow.getBookISBN())
+            {
+                std::cout << "Hi";
+                oss << book << "\n";
+            }
+        }
+    }
+    return oss.str();
 }

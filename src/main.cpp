@@ -19,7 +19,6 @@ int main() {
     // creating books
     library.addBook(Book("The Warriors", library.getAuthorById(1)->getId(), "English", BookType::SUPERNATURAL, Date(), 1));
     library.addBook(Book("Legendes Feminines", library.getAuthorById(1)->getId(), "Francais", BookType::DRAMA, Date(1978, 11, 18), 2));
-
     library.addBook(Book("Le Petit Prince", library.getAuthorById(1)->getId(),"Francais", BookType::HORROR, Date(1943, 4, 6), 3));
     library.addBook(Book("The Hobbit", library.getAuthorById(2)->getId(),"English", BookType::POETRY, Date(1937, 9, 21), 4));
     library.addBook(Book("Les Misérables", library.getAuthorById(3)->getId(),"Francais", BookType::SCI_FI, Date(1862, 4, 3), 5));
@@ -31,17 +30,15 @@ int main() {
     library.addBook(Book("Harry Potter à l'école des sorciers", library.getAuthorById(3)->getId(),"Francais", BookType::THRILLER, Date(1997, 6, 26), 11));
     library.addBook(Book("Alice's Adventures in Wonderland", library.getAuthorById(1)->getId(),"English", BookType::NOVEL, Date(1865, 11, 26), 12));
 
+    library.addReader(Reader());
+    // std::cout << displayReaders(library) << std::endl ;
+
     try {
-        library.borrowBook(0, "doncam43");
+        library.borrowBook(30, "doncam43");
     } catch (const std::exception& e) {
         std::cerr << "Exception: " << e.what() << '\n';
     }
-
-    std::cout << "\n\nBook Borrowed\n" << std::endl;
-
-    // std::cout << displayAuthors(library) << std::endl;
-    // std::cout << displayBooks(library) << std::endl;
-    // std::cout << displayBookWithAuthor(library, 12) << std::endl;
-    std::cout << displayAuthorBooks(library, 3);
+    // borrow some books
+    std::cout << displayBorrows(library) << std::endl;
     return 0;
 }

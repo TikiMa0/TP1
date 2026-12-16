@@ -14,6 +14,7 @@ public:
     Book(std::string title="The Warriors", int author_id=0, std::string language="English", BookType book_type=BookType::BIOGRAPHY, Date publication_date=Date(), int isbn=0);
 
     // getters
+    Book* getMe() const;
     int getISBN() const;
     bool isBorrowed() const;
     std::string canBorrow() const;
