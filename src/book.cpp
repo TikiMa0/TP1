@@ -24,6 +24,11 @@ std::string Book::canBorrow() const
     return "TRUE";
 }
 
+int Book::getAuthorId() const
+{
+    return this->author_id_;
+}
+
 
 // functional methods
 void Book::borrowMe()

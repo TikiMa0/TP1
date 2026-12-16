@@ -17,6 +17,7 @@ public:
     int getISBN() const;
     bool isBorrowed() const;
     std::string canBorrow() const;
+    int getAuthorId() const;
 
     // functional methods
     void borrowMe();
@@ -24,6 +25,7 @@ public:
 
     friend std::ostream& operator<<(std::ostream &os, Book& book);
     friend std::string displayBookWithAuthor(Library& library, int isbn);
+    friend std::string displayAuthorBooks(Library& library, int author_id);
 
 private:
     std::string title_;

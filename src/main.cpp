@@ -36,11 +36,12 @@ int main() {
     } catch (const std::exception& e) {
         std::cerr << "Exception: " << e.what() << '\n';
     }
-    std::cout << "Book Borrowed" << std::endl;
+
+    std::cout << "\n\nBook Borrowed\n" << std::endl;
 
     // std::cout << displayAuthors(library) << std::endl;
     // std::cout << displayBooks(library) << std::endl;
-    std::cout << displayBookWithAuthor(library, 0) << std::endl;
-
+    // std::cout << displayBookWithAuthor(library, 12) << std::endl;
+    std::cout << displayAuthorBooks(library, 3);
     return 0;
 }

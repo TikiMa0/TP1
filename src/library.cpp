@@ -201,9 +201,29 @@ std::string displayBorrows(Library& library)
 
 
 //
-std::  displayBookWithAuthor(Library& library, int isbn)
+std::string displayBookWithAuthor(Library& library, int isbn)
 {
-
+    std::ostringstream oss;
     Book* book = library.bookExist(isbn);
+    if (book == nullptr)
+    {
+        oss << "NO BOOK FOUND WITH ISBN : " << isbn << "\n";
+        return oss.str();
+    }
+
+    oss << *book << "AUTHOR INFORMATION'S----------------->\n";
+
+    Author* author = library.getAuthorById(book->getAuthorId());
+    if (author != nullptr)
+    {
+        oss << *author << "\n";
+    }
+
+    return oss.str();
+}
+
+
+std::string displayAuthorBooks(Library& library, int author_id)
+{
 
 }
